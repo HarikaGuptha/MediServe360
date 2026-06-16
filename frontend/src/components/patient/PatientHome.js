@@ -6,7 +6,6 @@ const navLinks = [
   { to: "find", label: "Find Patient", icon: "🔍" },
   { to: "display", label: "Display", icon: "📋" },
   { to: "displayPaginated", label: "Paginated", icon: "📄" },
-  { to: "patientnotificaion", label: "Notification", icon: "🔔" }
 ];
 
 export default function PatientHome() {

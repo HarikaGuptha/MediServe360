@@ -137,7 +137,6 @@ import ViewVitals from './components/Nurse/Vitals/ViewVitals';
 import AddCareNote from './components/Nurse/CareNotes/AddCareNote';
 import ViewCareNotes from './components/Nurse/CareNotes/ViewCareNotes';
 import UserApproval from './components/user/UserApproval';
-import PatientNotification from './components/patient/PatientNotification';
 import Userpage from './components/common/Userpage';
 import Appointmentpage from './components/common/Appointmentpage';
 import Bedpage from './components/common/Bedpage';
@@ -267,7 +266,6 @@ function ProtectedRoute({ children, allowedRoles }) {
           <Route path="find" element={<FindPatient />} />
           <Route path="display" element={<DisplayPatients />} />
           <Route path="displayPaginated" element={<DisplayPatientsPaginated />} />
-          <Route path="patientnotificaion" element={<PatientNotification />} />
         </Route>
 
         {/* Invoice */}

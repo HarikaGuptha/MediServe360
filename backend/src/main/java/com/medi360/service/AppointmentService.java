@@ -681,6 +681,7 @@ public class AppointmentService {
         
         
         
+     // ── COMPLETED ─────────────────────────────────────────────
         if ("COMPLETED".equalsIgnoreCase(requestedStatus)) {
 
             // Block marking future appointments as completed
@@ -699,11 +700,13 @@ public class AppointmentService {
                 );
             }
 
-            existingAppointment.setStatus("COMPLETED");
-        
-        
-        // ── COMPLETED ─────────────────────────────────────────────
-        if ("COMPLETED".equalsIgnoreCase(requestedStatus)) {
+//            existingAppointment.setStatus("COMPLETED");
+//        
+//        
+//        // ── COMPLETED ─────────────────────────────────────────────
+//        if ("COMPLETED".equalsIgnoreCase(requestedStatus)) {
+            
+            
             existingAppointment.setStatus("COMPLETED");
             existingAppointment.setDate(updatedAppointment.getDate());
             existingAppointment.setTime(updatedAppointment.getTime());
