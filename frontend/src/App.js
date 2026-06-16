@@ -1,4 +1,4 @@
-import './App.css';
+ import './App.css';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 import { ToastContainer } from "react-toastify";
@@ -16,7 +16,6 @@ import DisplayAppointmentsPaginated from './components/appointment/DisplayAppoin
 
 // Doctor Imports
 import DoctorHome from './components/doctor/DoctorHome';
-import AddDoctor from './components/doctor/AddDoctor';
 import DeleteDoctor from './components/doctor/DeleteDoctor';
 import UpdateDoctor from './components/doctor/UpdateDoctor';
 import FindDoctor from './components/doctor/FindDoctor';
@@ -88,7 +87,6 @@ import FindAllAuditlog from './components/auditlog/FindAllAuditlog';
 import AuditLogPage from './components/auditlog/AuditLogPage';
 
 // Notification
-import NotificationHome from './components/notification/NotificationHome';
 import AddNotification from './components/notification/AddNotification';
 import DeleteNotification from './components/notification/DeleteNotification';
 import FindNotification from './components/notification/FindNotification';
@@ -140,7 +138,6 @@ import AddCareNote from './components/Nurse/CareNotes/AddCareNote';
 import ViewCareNotes from './components/Nurse/CareNotes/ViewCareNotes';
 import UserApproval from './components/user/UserApproval';
 import PatientNotification from './components/patient/PatientNotification';
-import DoctorNotification from './components/doctor/DoctorNotification';
 import Userpage from './components/common/Userpage';
 import Appointmentpage from './components/common/Appointmentpage';
 import Bedpage from './components/common/Bedpage';
@@ -243,16 +240,6 @@ function ProtectedRoute({ children, allowedRoles }) {
           <Route path="paginated" element={<AuditLogPage />} />
         </Route>
 
-        {/* Notification */}
-        <Route path="/notification" element={<ProtectedRoute allowedRoles={ALL_ROLES}><NotificationHome /></ProtectedRoute>}>
-          <Route path="add" element={<AddNotification />} />
-          <Route path="update/:id" element={<UpdateNotification />} />
-          <Route path="delete/:id" element={<DeleteNotification />} />
-          <Route path="find" element={<FindNotification />} />
-          <Route path="findall" element={<FindAllNotification />} />
-          <Route path="paginated" element={<NotificationPage />} />
-        </Route>
-        
         {/* Appointment */}
         <Route path="/appointment" element={<ProtectedRoute allowedRoles={ADMIN_DR}><AppointmentHome /></ProtectedRoute>}>
             <Route path="add" element={<AddAppointment/>}></Route>
@@ -267,11 +254,9 @@ function ProtectedRoute({ children, allowedRoles }) {
         <Route path="/doctor" element={<ProtectedRoute allowedRoles={ADMIN_DR}><DoctorHome /></ProtectedRoute>}>
           <Route path="delete/:id" element={<DeleteDoctor />} />
           <Route path="update/:id" element={<UpdateDoctor />} />
-          <Route path="add" element={<AddDoctor />} />
           <Route path="find" element={<FindDoctor />} />
           <Route path="display" element={<DisplayDoctors />} />
           <Route path="displayPaginated" element={<DisplayDoctorsPaginated />} />
-          <Route path="doctornotification" element={<DoctorNotification />} /> 
         </Route>
 
         {/* Patient */}
@@ -330,7 +315,9 @@ function ProtectedRoute({ children, allowedRoles }) {
           <Route path="findall" element={<FindAllAuditlog />} />
           <Route path="paginated" element={<AuditLogPage />} />
         </Route>
-        <Route path="/notification" element={<ProtectedRoute allowedRoles={ADMIN_DR}><FindAllNotification /></ProtectedRoute>}>
+
+
+        <Route path="/notification" element={<ProtectedRoute allowedRoles={ALL_ROLES}><FindAllNotification /></ProtectedRoute>}>
           <Route path="add" element={<AddNotification />} />
           <Route path="update/:id" element={<UpdateNotification />} />
           <Route path="delete/:id" element={<DeleteNotification />} />

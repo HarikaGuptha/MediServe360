@@ -198,6 +198,15 @@ export default function DoctorDD() {
       .catch(() => toast("Could not delete note", "error"));
   }
 
+
+  // Check if appointment end time has passed
+function isAppointmentPast(appt) {
+  const apptEnd = new Date(`${appt.date}T${appt.time}`);
+  apptEnd.setMinutes(apptEnd.getMinutes() + appt.durationMinutes);
+  return apptEnd < new Date();
+}
+
+
   //Open manage modal
   function openManage(appt) {
     setManageModal(appt);
@@ -619,8 +628,17 @@ export default function DoctorDD() {
           {/* Status picker */}
           <label className="form-label fw-semibold" style={{ fontSize: 13 }}>Change status to</label>
           <div className="d-flex gap-2 flex-wrap mb-3">
+
+            {/* {["COMPLETED", "CANCELLED", "RESCHEDULED"].map(s => {
+              const disabled = manageModal.date < today && s === "RESCHEDULED"; */}
+
+
             {["COMPLETED", "CANCELLED", "RESCHEDULED"].map(s => {
-              const disabled = manageModal.date < today && s === "RESCHEDULED";
+  const disabled =
+    (s === "RESCHEDULED" && manageModal.date < today) ||
+    (s === "COMPLETED"   && !isAppointmentPast(manageModal));
+
+
               return (
                 <button key={s} disabled={disabled}
                   onClick={() => { if (!disabled) setNewStatus(s); }}
@@ -632,6 +650,17 @@ export default function DoctorDD() {
               );
             })}
           </div>
+
+
+          {/* Info message when COMPLETED is disabled */}
+{!isAppointmentPast(manageModal) && (
+  <small className="text-muted d-block mb-3">
+    <i className="bi bi-info-circle me-1 text-warning"></i>
+    COMPLETED will be available after the appointment ends
+    ({manageModal.time?.slice(0, 5)}, {manageModal.durationMinutes} min).
+  </small>
+)}
+
 
           {/* New date/time for reschedule */}
           {newStatus === "RESCHEDULED" && (
@@ -688,12 +717,3 @@ export default function DoctorDD() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
