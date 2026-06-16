@@ -4,7 +4,7 @@ import TopNavbar from "../common/TopNavbar";
 const navLinks = [
   { to: "add", label: "Add Appointment", icon: "➕" },
   { to: "find", label: "Find Appointment", icon: "🔍" },
-  { to: "display", label: "Display", icon: "📋" },
+  { to: "display", label: "Display Appointments", icon: "📋" },
   { to: "displayPaginated", label: "Paginated", icon: "📄" },
 ];
 

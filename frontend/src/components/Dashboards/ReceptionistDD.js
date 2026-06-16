@@ -305,7 +305,7 @@ function RecentNotifications() {
     axios.get(`${BASE}/notification/user/${userId}`, {
       headers: { Authorization: "Bearer " + token },
     })
-      .then(res => setNotifications((res.data || []).slice(0, 5)))
+      .then(res => setNotifications((res.data || []).slice(0, 3)))
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
