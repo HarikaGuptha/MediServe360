@@ -37,22 +37,6 @@ public class InsuranceClaimService {
 				.orElseThrow(() -> new InsuranceClaimNotFoundException("InsuranceClaim not found with id " + id));
 	}
 	
-//	public InsuranceClaim updateInsuranceClaim(InsuranceClaim insuranceClaim)
-//			throws InsuranceClaimNotFoundException, PatientNotFoundException {
-//
-//		if (!insuranceClaimRepository.existsById(insuranceClaim.getInsuranceClaimId())) {
-//			throw new InsuranceClaimNotFoundException(
-//					"Insurance claim not found with id " + insuranceClaim.getInsuranceClaimId());
-//		}
-//
-//		int patientId = insuranceClaim.getPatient().getPatientId();
-//		Patient patient = patientRepository.findById(patientId)
-//				.orElseThrow(() -> new PatientNotFoundException("Patient not found with id " + patientId));
-//
-//		insuranceClaim.setPatient(patient);
-//
-//		return this.insuranceClaimRepository.save(insuranceClaim);
-//	}
 	
 	@Transactional
 	public InsuranceClaim updateInsuranceClaim(InsuranceClaim incoming)

@@ -8,7 +8,7 @@ public class VitalsResponseDTO {
 
 	    private Long vitalId;
 	    private int patientId;
-	    private String patientName;     // flattened from Patient entity
+	    private String patientName;     
 	    private Long nurseId;
 	    private String bloodPressure;
 	    private Double temperature;
@@ -16,7 +16,7 @@ public class VitalsResponseDTO {
 	    private Integer spo2;
 	    private LocalDateTime recordedAt;
 
-	    // Getters and Setters
+	 
 	    public Long getVitalId() { return vitalId; }
 	    public void setVitalId(Long vitalId) { this.vitalId = vitalId; }
 

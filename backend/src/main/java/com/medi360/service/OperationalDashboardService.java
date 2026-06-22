@@ -11,7 +11,7 @@ import com.medi360.entities.InsuranceClaim;
 @Service
 public class OperationalDashboardService {
 
-    /* Occupancy Rate */
+
     public double calculateOccupancyRate(List<Bed> beds) {
         if (beds.isEmpty()) return 0.0;
 
@@ -22,7 +22,6 @@ public class OperationalDashboardService {
         return (double) occupiedBeds / beds.size() * 100;
     }
 
-    /* Appointment Fulfillment Rate */
     public double calculateAppointmentFulfillmentRate(List<Appointment> appointments) {
         if (appointments.isEmpty()) return 0.0;
 
@@ -33,7 +32,7 @@ public class OperationalDashboardService {
         return (double) completedAppointments / appointments.size() * 100;
     }
 
-    /* Claim Success Rate */
+
     public double calculateClaimSuccessRate(List<InsuranceClaim> claims) {
         if (claims.isEmpty()) return 0.0;
 

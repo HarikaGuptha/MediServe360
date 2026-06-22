@@ -60,13 +60,13 @@ export default function Register() {
             >
                 <div className="card-body p-4 p-md-5">
 
-                    {/* Header */}
+                    {}
                     <div className="text-center mb-4">
                         <div
                             className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
                             style={{ width: 64, height: 64, background: "#1a73a7" }}
                         >
-                            {/* Red Cross / Medical Icon */}
+                            {}
                             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
                                 <rect x="12" y="4" width="8" height="24" rx="2" fill="white"/>
                                 <rect x="4" y="12" width="24" height="8" rx="2" fill="white"/>
@@ -78,7 +78,7 @@ export default function Register() {
                         </p>
                     </div>
 
-                    {/* Divider with tag */}
+                    {}
                     <div className="d-flex align-items-center gap-2 mb-4">
                         <hr className="flex-grow-1 m-0" style={{ borderColor: "#c8dfe9" }} />
                         <span className="small px-2 py-1 rounded-pill fw-semibold"
@@ -88,15 +88,15 @@ export default function Register() {
                         <hr className="flex-grow-1 m-0" style={{ borderColor: "#c8dfe9" }} />
                     </div>
 
-                    {/* Alerts */}
+                    {}
                     {error && (
                         <div className="alert alert-danger py-2 small" role="alert">
-                            ⚠️ {error}
+                             {error}
                         </div>
                     )}
                     {success && (
                         <div className="alert alert-success py-2 small" role="alert">
-                            ✅ {success}
+                             {success}
                         </div>
                     )}
 

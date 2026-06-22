@@ -53,25 +53,20 @@ public class BedService {
         return bedRepository.findByWard_WardId(wardId);
     }
 
-    // ✅ FIXED: fetch existing bed first, update only changed fields
     public Bed updateBed(Bed bed) throws BedNotFoundException {
         Bed existingBed = bedRepository.findById(bed.getBedId())
                 .orElseThrow(() -> new BedNotFoundException("Bed not found with id " + bed.getBedId()));
 
-        // Update bedStatus if provided
         if (bed.getBedStatus() != null) {
             existingBed.setBedStatus(bed.getBedStatus());
         }
 
-        // Update ward only if provided — fetch full Ward entity to avoid JPA partial object error
         if (bed.getWard() != null && bed.getWard().getWardId() != 0) {
             Ward ward = wardRepository.findById(bed.getWard().getWardId())
                     .orElseThrow(() -> new IllegalArgumentException(
                             "Ward not found with id " + bed.getWard().getWardId()));
             existingBed.setWard(ward);
         }
-
-        // Patient is intentionally NOT touched — preserved from existing record
 
         return bedRepository.save(existingBed);
     }
@@ -106,3 +101,8 @@ public class BedService {
         return bedRepository.save(bed);
     }
 }
+
+
+
+
+

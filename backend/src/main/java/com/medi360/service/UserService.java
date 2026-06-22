@@ -32,9 +32,7 @@ public class UserService {
 	
 	@Autowired
 	private AuditlogRepository auditlogrepository;
-//	public void addUserAuditLog(AuditLog au) {
-//		this.auditrepo.save(au);
-//	}
+
 	public UserResponseDTO addUser(UserDTO userDto) {
 		System.out.println(userDto.getUserEmail());
 		if (userrepo.existsByEmail(userDto.getUserEmail())) {
@@ -56,14 +54,7 @@ public class UserService {
 		    auditservice.logFailure("User.CREATE", ex.getMessage());
 		    throw ex;
 		}
-//		User u=this.userrepo.save(user);
-//		AuditLog au=new AuditLog();
-//		au.setAction("User with Name "+u.getUserName()+" and Role "+u.getUserRole()+" successfully created");
-//		au.setTimestamp(LocalDateTime.now());
-//		au.setUser(u);
-//		
-//		addUserAuditLog(au);
-//		return u;
+
 	}
 	
 	public UserResponseDTO userApproval(String a,int id) {
@@ -118,20 +109,6 @@ public class UserService {
 		    auditservice.logFailure("User.UPDATE", ex.getMessage());
 		    throw ex;
 		}
-//		if (!userrepo.existsById(user.getUserId())) {
-//			throw new UserNotFoundException("User not found with id " + user.getUserId());
-//		}
-//		User u=this.userrepo.save(user);
-//		AuditLog au=new AuditLog();
-//		au.setAction("User with Name "+u.getUserName()+" and Role "+u.getUserRole()+" successfully updated");
-//		au.setTimestamp(LocalDateTime.now());
-//		au.setUser(u);
-//		
-//		auditrepo.save(au);
-//		
-//		
-//		
-//		return u;
 		
 	}
 	

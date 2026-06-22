@@ -18,13 +18,12 @@ import com.medi360.entities.KPIReport;
 import com.medi360.service.KPIReportService;
 
 @RestController
-@RequestMapping("/api/kpi-report")   // ✅ singular, matches Security.java and frontend
+@RequestMapping("/api/kpi-report") 
 public class KPIReportController {
 
     @Autowired
     private KPIReportService kpiReportService;
 
-    // ✅ POST - Add KPI Report
     @PostMapping("/addKPIReport")
     public ResponseEntity<KPIReportResponseDTO> addKPIReport(
             @RequestBody KPIReportDTO kpiReportDTO) {
@@ -34,7 +33,6 @@ public class KPIReportController {
         return ResponseEntity.status(201).body(toDTO(report));
     }
 
-    // ✅ GET - Fetch All (returns DTO to avoid lazy loading / infinite recursion)
     @GetMapping("/fetchAllKPIReports")
     public List<KPIReportResponseDTO> fetchAllKPIReports() {
         return kpiReportService.getAllKPIReports()
@@ -43,7 +41,6 @@ public class KPIReportController {
                 .collect(Collectors.toList());
     }
 
-    // ✅ GET - Paginated (returns DTO page)
     @GetMapping("/fetchAllKPIReports/paginated")
     public Page<KPIReportResponseDTO> fetchAllKPIReportsPaginated(
             @RequestParam int page,
@@ -67,7 +64,6 @@ public class KPIReportController {
         return new PageImpl<>(dtoList, pageable, kpiPage.getTotalElements());
     }
 
-    // ✅ Helper: convert KPIReport entity → KPIReportResponseDTO
     private KPIReportResponseDTO toDTO(KPIReport report) {
         KPIReportResponseDTO dto = new KPIReportResponseDTO();
         dto.setKpiId(report.getKpiId());

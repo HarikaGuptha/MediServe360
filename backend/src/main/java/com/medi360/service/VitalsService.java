@@ -20,7 +20,7 @@ public class VitalsService {
         this.vitalsRepository = vitalsRepository;
         this.patientRepository = patientRepository;
     }
- // VitalsService.java — updated methods
+    
     public VitalsResponseDTO addVitals(VitalsRequestDTO request) {
         Patient patient = patientRepository.findById(request.getPatientId())
             .orElseThrow(() -> new RuntimeException("Patient not found: " + request.getPatientId()));

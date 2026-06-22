@@ -12,13 +12,10 @@ export default function UpdateCompliance() {
   const [metrics, setMetrics] = useState("");
   const [date, setDate] = useState("");
 
-  //  Date error state (NEW)
   const [dateError, setDateError] = useState("");
 
-  //  Today's date
   const todayDate = new Date().toISOString().split("T")[0];
 
-  // Fetch existing record
   useEffect(() => {
 
     const fetchReport = async () => {
@@ -51,7 +48,7 @@ export default function UpdateCompliance() {
 
   }, [id, navigate]);
 
-  // Scope validation (letters only)
+  // Scope validation 
   const scopeHandler = (e) => {
     const value = e.target.value;
 
@@ -63,19 +60,16 @@ export default function UpdateCompliance() {
   //  Update handler
   const updateButtonHandler = async () => {
 
-    // Empty validation
     if (!scope.trim() || !metrics.trim() || !date) {
       toast.warning("Please fill all required fields");
       return;
     }
 
-    // Scope validation
     if (!/^[A-Za-z ]+$/.test(scope)) {
       toast.warning("Scope should contain only letters");
       return;
     }
 
-    // Check if date has error
     if (dateError) {
       return;
     }
@@ -113,13 +107,13 @@ export default function UpdateCompliance() {
     <div className="container mt-4">
       <h2>Update Compliance Report {id}</h2>
 
-      {/* ID */}
+      {}
       <div className="mb-3">
         <label className="form-label">Report ID</label>
         <input className="form-control" value={id} readOnly />
       </div>
 
-      {/* Scope */}
+      {}
       <div className="mb-3">
         <label className="form-label">
           Scope <span style={{ color: "red" }}>*</span>
@@ -132,7 +126,7 @@ export default function UpdateCompliance() {
         />
       </div>
 
-      {/* Metrics */}
+      {}
       <div className="mb-3">
         <label className="form-label">
           Metrics <span style={{ color: "red" }}>*</span>
@@ -144,7 +138,7 @@ export default function UpdateCompliance() {
         />
       </div>
 
-      {/*  Date */}
+      {}
       <div className="mb-3">
         <label className="form-label">
           Date <span style={{ color: "red" }}>*</span>
@@ -167,7 +161,6 @@ export default function UpdateCompliance() {
           max={todayDate}
         />
 
-        {/*  Inline error message */}
         {dateError && (
           <div className="invalid-feedback">
             {dateError}
@@ -175,10 +168,12 @@ export default function UpdateCompliance() {
         )}
       </div>
 
-      {/* Button */}
+      {}
       <button className="btn btn-warning w-100" onClick={updateButtonHandler}>
         Update Compliance Report
       </button>
     </div>
   );
 }
+
+

@@ -130,7 +130,6 @@ public class Invoice {
 	
 	public Invoice() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 }

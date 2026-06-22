@@ -99,7 +99,6 @@ export default function AddCompliance() {
             toast.error(error.response?.data?.message || error.message);
         })
         .finally(() => {
-            // Unlock once the request settles (success or error)
             isSubmitting.current = false;
         });
     };
@@ -109,7 +108,7 @@ export default function AddCompliance() {
 
             <h3 className="mb-4">Add Compliance Report</h3>
 
-            {/* Scope */}
+            {}
             <div className="mb-3">
                 <label className="form-label">
                     Scope <span style={{ color: "red" }}>*</span>
@@ -123,7 +122,7 @@ export default function AddCompliance() {
                 />
             </div>
 
-            {/* Metrics */}
+            {}
             <div className="mb-3">
                 <label className="form-label">
                     Metrics <span style={{ color: "red" }}>*</span>
@@ -137,7 +136,7 @@ export default function AddCompliance() {
                 />
             </div>
 
-            {/* Date */}
+            {}
             <div className="mb-3">
                 <label className="form-label">
                     Report Date <span style={{ color: "red" }}>*</span>
@@ -151,7 +150,7 @@ export default function AddCompliance() {
                 />
             </div>
 
-            {/* KPI Category */}
+            {}
             <div className="mb-3">
                 <label className="form-label">
                     KPI Category <span style={{ color: "red" }}>*</span>

@@ -31,7 +31,6 @@ public class Vitals {
         this.recordedAt = LocalDateTime.now();
     }
 
-    // Getters and Setters
     public Long getVitalId() { return vitalId; }
     public void setVitalId(Long vitalId) { this.vitalId = vitalId; }
 

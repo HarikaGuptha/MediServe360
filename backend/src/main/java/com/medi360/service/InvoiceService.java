@@ -38,18 +38,6 @@ public class InvoiceService {
 				.orElseThrow(() -> new InvoiceNotFoundException("Invoice not found with id " + id));
 	}
 	
-//	public Invoice updateInvoice(Invoice invoice) throws InvoiceNotFoundException, PatientNotFoundException {
-//
-//		if (!invoiceRepository.existsById(invoice.getInvoiceId())) {
-//			throw new InvoiceNotFoundException("Invoice not found with id " + invoice.getInvoiceId());
-//		}
-//
-//		int patientId = invoice.getPatient().getPatientId();
-//		Patient patient = patientRepository.findById(patientId)
-//				.orElseThrow(() -> new PatientNotFoundException("Patient not found with id " + patientId));
-//		invoice.setPatient(patient);
-//		return this.invoiceRepository.save(invoice);
-//	}
 	
 	@Transactional
 	public Invoice updateInvoice(Invoice incoming)

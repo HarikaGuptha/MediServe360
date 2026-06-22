@@ -202,7 +202,7 @@ export default function AdminDash() {
                           {s.label}
                         </p>
                       </div>
-                      {/* bottom accent bar */}
+                      {}
                       <div style={{ height: 4, background: s.color }} />
                     </div>
                   </div>

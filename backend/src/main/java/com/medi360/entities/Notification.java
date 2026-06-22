@@ -20,7 +20,6 @@ public class Notification {
     private String status;
     private LocalDateTime createdDate;
 
-    // Linked to User — works for any role (doctor, receptionist, nurse, admin)
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;

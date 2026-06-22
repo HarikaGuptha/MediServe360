@@ -90,7 +90,6 @@ public class InsuranceClaim {
 
 	public InsuranceClaim() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 }

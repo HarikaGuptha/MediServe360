@@ -62,10 +62,10 @@ export default function CompleteProfile() {
     <div className="min-vh-100 bg-body-tertiary d-flex align-items-center justify-content-center px-3">
       <div className="card border-0 shadow-lg w-100" style={{ maxWidth: 520, borderRadius: 20 }}>
 
-        {/* Header */}
+        {}
         <div className="card-body p-5">
 
-          {/* Brand */}
+          {}
           <div className="d-flex align-items-center gap-2 mb-4">
             <div className="d-flex align-items-center justify-content-center rounded-3"
               style={{ width: 40, height: 40, background: "linear-gradient(135deg, #0ea5e9, #3b82f6)" }}>
@@ -77,13 +77,13 @@ export default function CompleteProfile() {
             </div>
           </div>
 
-          {/* Title */}
+          {}
           <h5 className="fw-bold mb-1">Complete Your Profile</h5>
           <p className="text-muted mb-4" style={{ fontSize: 14 }}>
             Welcome! Please fill in your department and availability to get started.
           </p>
 
-          {/* Progress indicator */}
+          {}
           <div className="d-flex align-items-center gap-2 mb-4">
             <div className="d-flex align-items-center justify-content-center rounded-circle bg-success text-white"
               style={{ width: 28, height: 28, fontSize: 12, fontWeight: 700 }}>
@@ -108,7 +108,7 @@ export default function CompleteProfile() {
             </div>
           )}
 
-          {/* Department */}
+          {}
           <div className="mb-4">
             <label className="form-label fw-semibold" style={{ fontSize: 13 }}>
               <i className="bi bi-building me-2 text-primary"></i>
@@ -124,7 +124,7 @@ export default function CompleteProfile() {
             </select>
           </div>
 
-          {/* Availability */}
+          {}
           <div className="mb-4">
             <label className="form-label fw-semibold" style={{ fontSize: 13 }}>
               <i className="bi bi-clock me-2 text-primary"></i>
@@ -152,7 +152,7 @@ export default function CompleteProfile() {
             )}
           </div>
 
-          {/* Submit */}
+          {}
           <button onClick={handleSubmit} disabled={saving}
             className="btn btn-primary w-100 py-2 fw-semibold" style={{ borderRadius: 10 }}>
             {saving

@@ -68,11 +68,7 @@ public class AuditlogService {
 	public Page<AuditLog> getAllAuditlogsWithPagination(Pageable pageable) {
 		return this.auditlogrepo.findAll(pageable);
 	}
-	
-//	public AuditLog insertUserAuditlog(AuditLog au) {
-//		return this.auditlogrepo.save(au);
-//	}
-	
+		
 	public AuditlogResponseDTO findById(int id) throws AuditNotFoundException{
 		
 		AuditLog a=auditlogrepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Audit log not found with ID:"+id));

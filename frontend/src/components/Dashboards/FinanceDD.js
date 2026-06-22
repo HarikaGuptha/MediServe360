@@ -25,7 +25,7 @@ export default function FinanceDD() {
   return (
     <div className="min-vh-100 bg-light">
 
-      {/* ✅ Global Navbar */}
+      {}
       <TopNavbar />
 
       <div className="container-fluid px-4 py-4">
@@ -37,7 +37,7 @@ export default function FinanceDD() {
           </p>
         </div>
 
-        {/* ✅ Stats */}
+        {}
         <div className="row g-3 mb-4">
           {stats.map((s) => (
             <div className="col-12 col-sm-6 col-xl-3" key={s.label}>
@@ -64,7 +64,7 @@ export default function FinanceDD() {
           ))}
         </div>
 
-        {/* ✅ Modules + Activity */}
+        {}
         <div className="row g-3">
 
           <div className="col-12 col-lg-8">
@@ -119,3 +119,6 @@ export default function FinanceDD() {
     </div>
   );
 }
+
+
+

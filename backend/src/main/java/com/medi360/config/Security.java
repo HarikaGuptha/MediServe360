@@ -63,7 +63,7 @@ public class Security {
 
                         .requestMatchers("/api/medical-notes/**").hasAnyRole("ADMIN", "DOCTOR")
 
-                         //audit-logs : GET allowed, POST blocked
+                         //audit-logs GET allowed, POST blocked
                         .requestMatchers(HttpMethod.GET, "/auditlog/**")
                         .hasAnyRole("ADMIN","COMPLIANCE_OFFICER")
                         .requestMatchers(HttpMethod.POST, "/auditlog/**")

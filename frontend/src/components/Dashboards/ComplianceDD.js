@@ -100,7 +100,7 @@ export default function ComplianceDD() {
             <TopNavbar />
             <div className="container-fluid py-4 px-4">
 
-                {/* Page header */}
+                {}
                 <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                     <div>
                         <h3 className="mb-1">📊 Reports & Analytics</h3>
@@ -116,7 +116,7 @@ export default function ComplianceDD() {
                     </div>
                 </div>
 
-                {/* Live KPI cards */}
+                {}
                 <h6 className="text-muted mb-2">Live operational KPIs</h6>
                 <div className="row g-3 mb-4">
                     <div className="col-md-4">
@@ -180,7 +180,7 @@ export default function ComplianceDD() {
                     </div>
                 </div>
 
-                {/* Summary counters */}
+                {}
                 <div className="row g-3 mb-4">
                     <div className="col-md-4 col-6">
                         <div className="card bg-light border-0 h-100">
@@ -208,7 +208,7 @@ export default function ComplianceDD() {
                     </div>
                 </div>
 
-                {/* Modules section — same card style as ComplianceReportHome navLinks */}
+                {}
                 <h6 className="text-muted mb-2">Modules</h6>
                 <div className="row g-3 mb-4">
                     <div className="col-6 col-sm-4 col-md-3">
@@ -223,7 +223,7 @@ export default function ComplianceDD() {
                     </div>
                 </div>
 
-                {/* Interactive filters */}
+                {}
                 <div className="card border-0 shadow-sm mb-3">
                     <div className="card-body">
                         <h6 className="card-title mb-3">🔍 Filter Reports</h6>
@@ -278,7 +278,7 @@ export default function ComplianceDD() {
                     </div>
                 </div>
 
-                {/* Reports table */}
+                {}
                 <div className="card border-0 shadow-sm">
                     <div className="card-body">
                         <h6 className="card-title mb-3">
